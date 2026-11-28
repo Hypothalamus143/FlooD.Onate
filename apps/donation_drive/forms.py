@@ -9,6 +9,11 @@ class DonationDriveForm(forms.ModelForm):
             'start_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
+class DonationDriveEditForm(forms.ModelForm):
+    class Meta:
+        model = DonationDrive
+        fields = ["duration", "target_amount", "status"]
+        
 class ReceiptForm(forms.ModelForm):
     class Meta:
         model = Receipt

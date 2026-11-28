@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from ..accounts.models import OfficialAccount, CivilianAccount
 from .models import DonationDrive, Receipt, EventPhoto, AffidavitOfLiquidation
-from .forms import DonationDriveForm, ReceiptForm, EventPhotoForm, AffidavitOfLiquidationForm
+from .forms import DonationDriveForm, DonationDriveEditForm, ReceiptForm, EventPhotoForm, AffidavitOfLiquidationForm
 from ..location.forms import RegionForm, ProvinceForm, CityMunicipalityForm
 from ..location.models import Region, Province, CityMunicipality, Baranggay
 from ..donation.models import Donation
@@ -45,7 +45,15 @@ def donation_drive_details(request, id):
     affidavit_of_liquidations = AffidavitOfLiquidation.objects.filter(donation_drive=donation_drive)
     gathered_amount = donations.filter(status=1).aggregate(gathered_amount=Sum("donated_amount"))
     used_amount = affidavit_of_liquidations.aggregate(used_amount=Sum("amount"))
-    return render(request, "donation_drive/donation_drive_details.html", {"donation_drive":donation_drive, "official_account":official_account, "donations":donations, "receipts":receipts, "event_photos": event_photos, "affidavit_of_liquidations":affidavit_of_liquidations, "gathered_amount":gathered_amount, "used_amount":used_amount})
+    if request.method == "POST":
+        form = DonationDriveEditForm(request.POST, instance=donation_drive)
+        if form.is_valid():
+            form.save()
+            query = urlencode({"official_account_id":official_account.id})
+            url = f"{reverse('donation_drive:donation_drives')}?{query}"
+            return redirect(url)
+    form = DonationDriveEditForm(instance=donation_drive)
+    return render(request, "donation_drive/donation_drive_details.html", {"donation_drive":donation_drive, "official_account":official_account, "donations":donations, "receipts":receipts, "event_photos": event_photos, "affidavit_of_liquidations":affidavit_of_liquidations, "gathered_amount":gathered_amount, "used_amount":used_amount, "form":form})
 
 @login_required
 def create_donation_drive(request, city_municipality_id):
