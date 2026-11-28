@@ -27,7 +27,7 @@ def donation_drives(request):
             donation_drives = donation_drives.filter(baranggay_id=baranggay_id)
     #brute force, change later
     for d in donation_drives:
-        if d.end_date < timezone.localdate():
+        if d.end_date < timezone.localdate() or d.official_account.expiry_date < timezone.localdate():
             d.status = 0
     return render(request, "donation_drive/donation_drives.html", {"donation_drives":donation_drives, "official_account":official_account})
 

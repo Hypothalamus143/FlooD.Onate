@@ -5,7 +5,7 @@
     <h1>Verification Requests</h1>
     <label for="filter">Filter:</label>
     <select id="filter" onchange="filter()">
-        <option value="">All</option>
+        <option value="" selected>All</option>
         <option value="0">Pending</option>
         <option value="1">For Revision</option>
         <option value="2">Rejected</option>
@@ -27,8 +27,8 @@
         </table>
     <script>
         params = new URLSearchParams(window.location.search);
-        document.getElementById("filter").value = params.get("status") | 0
-         function filter(){
+        if(params.get("status")) document.getElementById("filter").value = params.get("status");
+        function filter(){
             value = document.getElementById("filter").value
             if(value == "")
                 window.location.href = "{% url 'moderator:verification_requests' %}"
