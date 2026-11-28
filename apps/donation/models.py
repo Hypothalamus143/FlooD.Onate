@@ -7,7 +7,6 @@ class Donation(models.Model):
     civilian_account = models.ForeignKey(CivilianAccount, on_delete=models.CASCADE)
     donation_drive = models.ForeignKey(DonationDrive, on_delete=models.CASCADE)
     donated_amount = models.DecimalField(max_digits=12, decimal_places=2)
-    used_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     returned_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     donation_reference_no = models.CharField(max_length=100)
     donation_reference_image = models.ImageField(

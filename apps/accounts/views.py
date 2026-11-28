@@ -16,7 +16,7 @@ def accounts(request):
 
 @login_required
 def official_account(request, id):
-    official_account_user = OfficialAccount.objects.filter(user=request.user).filter(expiry_date__lt=timezone.localdate()).first()
+    official_account_user = OfficialAccount.objects.filter(user=request.user).filter(expiry_date__gte=timezone.localdate()).first()
     official_account_query = OfficialAccount.objects.get(id=id)
     user = official_account_query.user
     profile = Profile.objects.get(user=user)

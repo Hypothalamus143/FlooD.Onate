@@ -14,7 +14,5 @@ def register(request):
             messages.success(request, "Registered Successfully")
             return redirect("login:login")
     else:
-       if request.user.is_authenticated:
-           return redirect("home:home")
        form = RegisterUser()
     return render(request, "register/register.html", {"form" : form})

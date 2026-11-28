@@ -24,7 +24,7 @@ def donation(request, donation_drive_id):
 
 @login_required
 def donation_details(request, id):
-    official_account = OfficialAccount.objects.filter(user=request.user).filter(expiry_date__lt=timezone.localdate()).first()
+    official_account = OfficialAccount.objects.filter(user=request.user).filter(expiry_date__gte=timezone.localdate()).first()
     civilian_account = CivilianAccount.objects.filter(user=request.user).first()
     donation = Donation.objects.get(id=id)
     if(not (civilian_account == donation.civilian_account or official_account == donation.donation_drive.official_account)):
@@ -32,7 +32,7 @@ def donation_details(request, id):
     if request.method == "POST":
         form = DonationManagementForm(request.POST, instance=donation)
         form.save()
-        return redirect("donation:donation_details", id)
+        return redirect("donation_drive:donation_drive_details", donation.donation_drive_id)
     else:
         form = DonationManagementForm(instance=donation)
         return render(request, "donation/donation_details.html", {"form":form, "donation":donation, "official_account":official_account})

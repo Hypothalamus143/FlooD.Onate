@@ -27,10 +27,9 @@ def verification_details(request, id):
     if(not ModeratorAccount.objects.filter(user=request.user).first()):
         return redirect("home:home")
     verification_request = VerificationRequest.objects.get(id=id)
-    official_account = OfficialAccount.objects.get(user=user)
     user = verification_request.user
     profile = Profile.objects.get(user=user)
-    official_account = OfficialAccount.objects.get(user=user)
+    official_account = OfficialAccount.objects.filter(user=user).first()
     if request.method == "POST":
         form_official_account = OfficialAccountForm(request.POST, instance=official_account)
         form_verification_request = VerificationRequestManagementForm(request.POST, instance=verification_request)
@@ -39,6 +38,7 @@ def verification_details(request, id):
             official_account.user = user
             official_account.save()
             verification_request.status=3
+            verification_request.save()
             return redirect("moderator:verification_requests")
         elif form_verification_request.is_valid():
             form_verification_request.save()
