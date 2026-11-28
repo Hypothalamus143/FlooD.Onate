@@ -13,8 +13,8 @@
             <td>{{ donation_drive.start_date }}</td>
         </tr>
         <tr>
-            <td><b>Duration</b></td>
-            <td>{{ donation_drive.duration }} days</td>
+            <td><b>End Date</b></td>
+            <td>{{ donation_drive.end_date }}</td>
         </tr>
         <tr>
             <td><b>Target Amount</b></td>
@@ -67,7 +67,7 @@
         {% endfor %}
     </table>
     <ul>
-        {% if civilian_account %}
+        {% if donation_drive.status == 1 %}
             <li><a href="{% url 'donation:donation' donation_drive.id %}">Donate</a></li>
         {% endif %}
     </ul>
