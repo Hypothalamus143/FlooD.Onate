@@ -4,16 +4,13 @@ from .models import DonationDrive, Receipt, EventPhoto, AffidavitOfLiquidation
 class DonationDriveForm(forms.ModelForm):
     class Meta:
         model = DonationDrive
-        fields = ["baranggay", "start_date", "duration", "target_amount"]
-        widgets = {
-            'start_date': forms.DateInput(attrs={'type': 'date'}),
-        }
+        fields = ["baranggay", "duration", "target_amount"]
 
 class DonationDriveEditForm(forms.ModelForm):
     class Meta:
         model = DonationDrive
         fields = ["duration", "target_amount", "status"]
-        
+
 class ReceiptForm(forms.ModelForm):
     class Meta:
         model = Receipt

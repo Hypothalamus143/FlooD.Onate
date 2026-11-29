@@ -8,8 +8,8 @@ class DonationDrive(models.Model):
         OPEN = 1, "OPEN"
     official_account = models.ForeignKey(OfficialAccount, on_delete=models.CASCADE)
     baranggay = models.ForeignKey(Baranggay, on_delete=models.CASCADE)
-    start_date = models.DateField()
-    duration = models.IntegerField()
+    start_date = models.DateField(auto_now_add=True)
+    duration = models.PositiveSmallIntegerField()
     target_amount = models.DecimalField(decimal_places=2, max_digits=12)
     status = models.IntegerField(default=Status.OPEN, choices=Status.choices)
 
