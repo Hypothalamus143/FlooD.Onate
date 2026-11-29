@@ -19,6 +19,8 @@
     {% else %}
         <img src="{% static 'images/default-avatar.jpg' %}" alt="Default Avatar" width="150" height="150">
     {% endif %}
+    <h2>Message </h2>
+    <textarea>{{donation.message}}</textarea>
     {% if official_account == donation.donation_drive.official_account %}
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
