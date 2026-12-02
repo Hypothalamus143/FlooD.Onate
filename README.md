@@ -1,0 +1,1 @@
+No AI slop (except css)
